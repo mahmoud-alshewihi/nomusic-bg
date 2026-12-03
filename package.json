@@ -1,0 +1,11 @@
+{
+  "name": "nomusic-bg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Music removal browser extension that keeps the cleaned audio playing when you switch tabs.",
+  "license": "ISC",
+  "scripts": {
+    "test": "node test/verify.mjs",
+    "build:wasm": "python3 wasm/build.py"
+  }
+}

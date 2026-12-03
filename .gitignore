@@ -1,0 +1,5 @@
+node_modules/
+wasm/runtime/target/
+*.f32
+*.wav
+out_*.f32

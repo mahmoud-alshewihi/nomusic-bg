@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>NoMusic BG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" width="22" height="22" />
+        <div>
+          <h1>NoMusic BG</h1>
+          <p class="sub" id="subtitle">إزالة الموسيقى من أي فيديو</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="settings">⚙</button>
+    </header>
+
+    <section class="card">
+      <div class="tab-row">
+        <img id="favicon" class="favicon" alt="" width="16" height="16" hidden />
+        <span id="tabTitle" class="tab-title">…</span>
+      </div>
+
+      <div class="status" id="status">جاهز</div>
+
+      <canvas id="viz" class="viz" width="640" height="96"></canvas>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="removal" id="removalLabel">قوة إزالة الموسيقى</label>
+          <span class="value" id="removalValue">90%</span>
+        </div>
+        <input type="range" id="removal" min="0" max="100" step="5" value="90" />
+        <p class="hint" id="removalHint">100% = موديل بس. أقل = بيرجّع جزء من الصوت الأصلي.</p>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <span id="protectLabel">حماية الصوت الضعيف</span>
+          <p class="hint" id="protectHint">لو الموديل خفّض الكلام، بيرجّع من الصوت الأصلي لحد حد أدنى.</p>
+        </div>
+        <button class="toggle on" id="protectToggle" role="switch" aria-checked="true">
+          <span class="thumb"></span>
+        </button>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span id="modelLabel">الموديل</span></div>
+        <div class="segmented" id="modelSwitch">
+          <button data-model="lite" id="btnLite">خفيف</button>
+          <button data-model="standard" id="btnStd" class="active">قوي</button>
+        </div>
+      </div>
+
+      <button class="power" id="powerBtn">شغّل على التاب دي</button>
+    </section>
+
+    <div class="error" id="error" hidden></div>
+  </div>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <h2 id="settingsTitle">إعدادات</h2>
+        <button class="icon-btn" id="sheetClose" aria-label="close">✕</button>
+      </div>
+      <div class="field">
+        <div class="field-head"><span id="langLabel">اللغة</span></div>
+        <div class="segmented" id="langSwitch">
+          <button data-lang="ar" class="active">عربي</button>
+          <button data-lang="en">EN</button>
+        </div>
+      </div>
+      <p class="about" id="aboutText"></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
